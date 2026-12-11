@@ -3,7 +3,6 @@
 Disables Auto-Sort Button
 
 
-
 # Using It
 
 Open the addon's settings in the addon manager:
@@ -12,4 +11,3 @@ Open the addon's settings in the addon manager:
 
 
 -Untick to enable Auto-Sort
-
