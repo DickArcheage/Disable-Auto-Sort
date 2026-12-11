@@ -194,10 +194,10 @@ local function applyEnabled(value)
 			for _, entry in ipairs(found) do disable(entry) end
 		end
 		enforceTimer = 0
-		api.Log:Info("Inventory Auto-Sort: Disabled")
+		api.Log:Info("Bag Auto-Sort: Disabled")
 	else
 		for _, entry in ipairs(found) do restore(entry) end
-		api.Log:Info("Inventory Auto-Sort: Enabled")
+		api.Log:Info("Bag Auto-Sort: Enabled")
 	end
 end
 
@@ -237,7 +237,7 @@ local function createSettingsWindow()
 	settingsWindow:Show(false)
 
 	settingsCheckbox = createCheckbox(settingsWindow, "disableAutoSortEnabledCheckbox",
-		"Disable Inventory Auto-Sort Button", 38, 70)
+		"Disable Bag Auto-Sort Button", 38, 70)
 	settingsCheckbox:SetChecked(isEnabled())
 
 	function settingsCheckbox:OnCheckChanged()
