@@ -8,6 +8,6 @@ Disables Auto-Sort Button
 
 Open the addon's settings in the addon manager:
 
-\-Tick to disable Auto-Sort
+-Tick to disable Auto-Sort
 -Untick to enable Auto-Sort
 
