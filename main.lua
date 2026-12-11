@@ -3,7 +3,7 @@ local api = require("api")
 local disable_auto_sort_addon = {
 	name = "Disable Auto-Sort",
 	author = "Dick",
-	version = "1.0",
+	version = "1.1",
 	desc = "Disables Auto-Sort Button"
 }
 
