@@ -3,7 +3,7 @@ local api = require("api")
 local disable_auto_sort_addon = {
 	name = "Disable Auto-Sort",
 	author = "Dick",
-	version = "1.1",
+	version = "1.2",
 	desc = "Disables Auto-Sort Button"
 }
 
@@ -21,11 +21,33 @@ local scanTimer = 0
 local reportedNone = false
 local isLoaded = false
 local settings = nil
+local featureEnabled = true
 local settingsWindow = nil
 local settingsCheckbox = nil
 
+local SETTINGS_FILE = "Disable_Auto_Sort_settings.lua"
+
+local function saveFeatureSetting()
+	pcall(function()
+		api.File:Write(SETTINGS_FILE, { enabled = featureEnabled == true })
+	end)
+end
+
+local function loadFeatureSetting()
+	local ok, saved = pcall(function() return api.File:Read(SETTINGS_FILE) end)
+	if ok and type(saved) == "table" and type(saved.enabled) == "boolean" then
+		featureEnabled = saved.enabled
+	elseif settings ~= nil and type(settings.enabled) == "boolean" then
+		-- Migrate the previous version's checkbox value into the private save.
+		featureEnabled = settings.enabled
+	else
+		featureEnabled = true
+	end
+	saveFeatureSetting()
+end
+
 local function isEnabled()
-	return settings == nil or settings.enabled ~= false
+	return featureEnabled
 end
 
 local function noop() end
@@ -185,8 +207,8 @@ end
 
 -- Turns the feature on or off and remembers the choice
 local function applyEnabled(value)
-	settings.enabled = value
-	api.SaveSettings()
+	featureEnabled = value and true or false
+	saveFeatureSetting()
 	if value then
 		if #found == 0 then
 			scanBag()
@@ -255,7 +277,9 @@ end
 
 local function OnLoad()
 	settings = api.GetSettings("disable_auto_sort")
-	if settings.enabled == nil then
+	loadFeatureSetting()
+	-- Keep the addon itself enabled; the Auto-Sort checkbox is saved separately.
+	if settings.enabled ~= true then
 		settings.enabled = true
 		api.SaveSettings()
 	end
@@ -284,6 +308,7 @@ end
 local function OnUnload()
 	isLoaded = false
 	api.On("UPDATE", function() return end)
+	saveFeatureSetting()
 	for _, entry in ipairs(found) do restore(entry) end
 	found = {}
 	foundSet = {}
